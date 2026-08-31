@@ -1,5 +1,159 @@
 # DOCUMENTACIÓN DEL TALLER TDD — BACKEND
 
+# Taller TDD — Backend con Mocha y Chai
+
+## Descripción
+
+Este proyecto corresponde al taller de **Test-Driven Development (TDD) aplicado al Backend**, desarrollado con **JavaScript, Node.js, Mocha y Chai**.
+
+El objetivo es implementar y validar una lógica de negocio para la validación de pedidos mediante pruebas automatizadas.
+
+La solución contempla diferentes escenarios de validación, incluyendo pedidos válidos e inválidos.
+
+---
+
+## Tecnologías utilizadas
+
+* **JavaScript**
+* **Node.js**
+* **Mocha** — Framework para ejecución de pruebas.
+* **Chai** — Biblioteca para realizar aserciones.
+* **npm** — Gestión de dependencias y ejecución de scripts.
+
+---
+
+## Estructura del proyecto
+
+```text
+taller-tdd-mocha/
+│
+├── src/
+│   └── validarPedido.js
+│
+├── test/
+│   └── validarPedido.test.js
+│
+├── .gitignore
+├── package.json
+└── package-lock.json
+```
+
+---
+
+## Lógica de validación
+
+La función `validarPedido()` permite comprobar diferentes condiciones relacionadas con un pedido:
+
+* El pedido debe contener al menos un producto.
+* El total debe ser mayor que cero.
+* El método de pago debe ser válido.
+* Los pedidos mediante contraentrega no pueden superar los $500.000.
+* Cuando todas las condiciones se cumplen, el pedido es considerado válido.
+
+---
+
+## Instalación
+
+Clonar el repositorio y acceder al directorio del proyecto:
+
+```bash
+git clone <URL_DEL_REPOSITORIO>
+cd taller-tdd-mocha
+```
+
+Instalar las dependencias:
+
+```bash
+npm install
+```
+
+---
+
+## Ejecución de las pruebas
+
+Para ejecutar las pruebas automatizadas:
+
+```bash
+npm test
+```
+
+El comando ejecuta:
+
+```bash
+mocha test --exit
+```
+
+---
+
+## Pruebas implementadas
+
+Se desarrollaron cinco escenarios principales:
+
+| # | Escenario                         | Resultado |
+| - | --------------------------------- | --------- |
+| 1 | Pedido sin productos              | ✅         |
+| 2 | Total igual a 0                   | ✅         |
+| 3 | Método de pago inválido           | ✅         |
+| 4 | Contraentrega superior a $500.000 | ✅         |
+| 5 | Pedido válido                     | ✅         |
+
+---
+
+## Resultado de las pruebas
+
+La ejecución actual del proyecto produce:
+
+```text
+5 passing (6ms)
+```
+
+Esto indica que los **5 casos de prueba fueron ejecutados correctamente y no se presentaron fallos**.
+
+```text
+5 pruebas
+    ↓
+5 exitosas
+    ↓
+0 fallos
+```
+
+---
+
+## Flujo de ejecución
+
+```text
+Código de validación
+        │
+        ▼
+validarPedido()
+        │
+        ▼
+Pruebas automatizadas
+        │
+        ▼
+Mocha
+        │
+        ▼
+Chai
+        │
+        ▼
+Resultado de las pruebas
+```
+
+---
+
+## Objetivo del taller
+
+El ejercicio permite aplicar los conceptos fundamentales de **TDD y pruebas automatizadas en Backend**, verificando el comportamiento de la lógica de negocio mediante diferentes escenarios antes de integrar esta lógica con una interfaz de usuario.
+
+---
+
+## Autor
+
+**Taller académico — Ingeniería de Sistemas**
+
+
+
 ## 1. Introducción
 
 En la primera parte del taller se desarrolló un módulo de **validación de pedidos** orientado al backend de una tienda en línea. El objetivo principal fue aplicar la metodología **TDD (Test-Driven Development)** para implementar y comprobar las reglas de negocio relacionadas con la validación de un pedido antes de confirmar una compra.
